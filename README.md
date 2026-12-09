@@ -36,6 +36,6 @@ The workflow releases a maximum of one poem for each day. If a poem is already r
 
 ## Site address
 
-The share pages and preview tags use `https://kartikey11t.github.io`. If the address changes, set the `SITE_URL` variable for `scripts/release.py` and change the `og:` tags in `index.html`.
+The share pages and preview tags use `https://kartikey-tripathi-ram.github.io`. If the address changes, set the `SITE_URL` variable for `scripts/release.py` and change the `og:` tags in `index.html`.
 
 © Kartikey Tripathi 'Ram'. All poems belong to the poet.
