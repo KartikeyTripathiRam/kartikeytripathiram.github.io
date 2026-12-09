@@ -9,7 +9,7 @@ It adds nothing if a poem was already released today (India time).
 import argparse, datetime, html, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = os.environ.get('SITE_URL', 'https://kartikey-tripathi-ram.github.io').rstrip('/')
+SITE = os.environ.get('SITE_URL', 'https://kartikeytripathiram.github.io').rstrip('/')
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 POET = 'कार्तिकेय त्रिपाठी ‘राम’'
 BOOK = 'मंद-मंद मुस्काते भोले'
