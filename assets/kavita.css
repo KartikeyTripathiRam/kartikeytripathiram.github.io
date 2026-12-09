@@ -1,0 +1,16 @@
+@font-face{font-family:"Tiro Devanagari Hindi";src:url(fonts/tiro-deva-400.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:"Tiro Devanagari Hindi";src:url(fonts/tiro-latin-400.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Mukta;src:url(fonts/mukta-deva-400.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+@font-face{font-family:Mukta;src:url(fonts/mukta-latin-400.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light dark;--bg:light-dark(#f5f3ee,#0d1730);--page:light-dark(#fff,#15213f);--ink:light-dark(#1b2440,#ede6c8);--soft:light-dark(#5d6275,#a8adc4);--bhasma:light-dark(#b9b7b0,#3a4566);--bhagwa:#e8822a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:40px 18px 64px}
+.crumb{font-size:15px;color:var(--soft)}
+.crumb a,a{color:inherit}
+h1{font:400 clamp(32px,7vw,46px)/1.15 "Tiro Devanagari Hindi",serif;margin:18px 0 10px}
+.tri{display:grid;gap:4px;width:84px;margin:0 0 26px}.tri i{display:block;height:2px;background:var(--bhasma)}
+.verse{background:var(--page);border-radius:6px;padding:26px clamp(18px,5vw,40px)}
+.verse p{font:400 20px/1.85 "Tiro Devanagari Hindi",serif;margin:0 0 1.1em}
+.note,.by{color:var(--soft)}.by{font-size:18px}
+.btn{display:inline-block;margin-top:8px;padding:11px 22px;border-radius:999px;background:var(--bhagwa);color:#1b2440;font-weight:600;text-decoration:none}

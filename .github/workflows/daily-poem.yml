@@ -1,0 +1,41 @@
+name: Daily poem
+
+on:
+  schedule:
+    - cron: '35 18 * * *'   # 00:05 India time, every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-poem
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release the next poem
+        env:
+          POEM_KEY: ${{ secrets.POEM_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          if [ -z "${POEM_KEY}" ]; then echo "Secret POEM_KEY is missing." >&2; exit 1; fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:POEM_KEY \
+            -in queue.enc -out "$RUNNER_TEMP/queue.json"
+          python3 scripts/release.py --queue "$RUNNER_TEMP/queue.json"
+          rm -f "$RUNNER_TEMP/queue.json"
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain data kavita)" ]; then echo "No new poem today."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data kavita
+          git commit -m "आज की कविता: $(TZ=Asia/Kolkata date +%F)"
+          git push
