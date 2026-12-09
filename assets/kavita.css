@@ -14,3 +14,4 @@ h1{font:400 clamp(32px,7vw,46px)/1.15 "Tiro Devanagari Hindi",serif;margin:18px 
 .verse p{font:400 20px/1.85 "Tiro Devanagari Hindi",serif;margin:0 0 1.1em}
 .note,.by{color:var(--soft)}.by{font-size:18px}
 .btn{display:inline-block;margin-top:8px;padding:11px 22px;border-radius:999px;background:var(--bhagwa);color:#1b2440;font-weight:600;text-decoration:none}
+.copy{font-size:14px;color:var(--soft)}

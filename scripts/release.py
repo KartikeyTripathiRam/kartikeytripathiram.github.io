@@ -43,6 +43,7 @@ def page(p):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(BOOK)} – पुस्तक का आवरण">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, noai, noimageai">
 <link rel="canonical" href="{url}">
 <link rel="stylesheet" href="../assets/kavita.css">
 </head>
@@ -54,6 +55,7 @@ def page(p):
 <article class="verse">{stanzas}</article>
 {note}
 <p class="by">— {e(POET)}</p>
+<p class="copy">© कार्तिकेय त्रिपाठी ‘राम’ · सर्वाधिकार सुरक्षित। बिना अनुमति नकल या पुनर्प्रकाशन वर्जित।</p>
 <p><a class="btn" href="../#kavita-{p['n']}">पूरे संग्रह में पढ़ें</a></p>
 </main>
 </body>

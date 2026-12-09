@@ -1,0 +1,40 @@
+Copyright (c) 2026 Kartikey Tripathi 'Ram'. All rights reserved.
+
+This repository and the website at https://kartikeytripathiram.github.io
+contain:
+
+1. The poems, the book text, the poet's profile and all other writing from
+   the book "मंद-मंद मुस्काते भोले" by Kartikey Tripathi 'Ram'.
+2. The book cover, the photographs and the original illustrations.
+3. The source code, styles, scripts and workflow files of the website.
+
+All of this material is the property of the copyright holder.
+
+NO LICENSE IS GRANTED. You may read the poems on the website for your own
+personal, non-commercial use. You may share a link to the website or to a
+poem page. If you quote a poem, you must name the poet,
+Kartikey Tripathi 'Ram', and you must not change the text.
+
+You must NOT, without written permission from the copyright holder:
+
+- copy, reproduce, republish or distribute the poems or the book, in full or
+  in part, in print, on a website, in an app, on social media or in any
+  other form, except a short quotation with the poet's name;
+- sell, translate, record, perform, adapt or make derived works from the
+  poems or the book;
+- copy, reuse, modify or deploy the source code, design or illustrations of
+  this website, in whole or in part;
+- use any of this material to train, fine-tune or evaluate artificial
+  intelligence or machine-learning systems, or for text and data mining;
+- try to decrypt, extract or publish the encrypted content in this
+  repository.
+
+GitHub's Terms of Service allow other GitHub users to view and fork public
+repositories on GitHub. A fork does not give any right to use, copy or
+publish this material.
+
+Third-party fonts in assets/fonts are not covered by this notice. They are
+licensed under the SIL Open Font License 1.1 (see assets/fonts/LICENSE-OFL.txt).
+
+To ask for permission, contact the copyright holder through the website's
+repository owner on GitHub.

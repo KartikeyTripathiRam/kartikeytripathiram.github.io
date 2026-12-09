@@ -38,4 +38,12 @@ The workflow releases a maximum of one poem for each day. If a poem is already r
 
 The share pages and preview tags use `https://kartikeytripathiram.github.io`. If the address changes, set the `SITE_URL` variable for `scripts/release.py` and change the `og:` tags in `index.html`.
 
-© Kartikey Tripathi 'Ram'. All poems belong to the poet.
+## License
+
+All rights reserved. See [LICENSE](LICENSE).
+
+- Do not copy, publish, sell or adapt the poems, the book, the images or the code without written permission from the poet.
+- Do not use any content of this repository to train AI (artificial intelligence) systems.
+- The fonts in `assets/fonts` have their own license: SIL OFL (Open Font License) 1.1.
+
+© 2026 Kartikey Tripathi 'Ram'.
