@@ -61,13 +61,34 @@ button{font:inherit;cursor:pointer}
 .intro p{margin:6px 0 0;color:#c9c6b9;font-size:18px}
 .om{font:400 18px/1.4 var(--serif);color:var(--gold);white-space:nowrap}
 .scene{display:block;width:100%;height:clamp(220px,34vw,400px);margin-top:12px}
-.ganga{stroke-dasharray:1400;stroke-dashoffset:1400;animation:flow 3.2s ease-out .4s forwards}
-@keyframes flow{to{stroke-dashoffset:0}}
-.leaf{animation:drift 9s ease-in-out 1 both}
-.leaf:nth-of-type(2){animation-delay:1.4s}.leaf:nth-of-type(3){animation-delay:2.6s}
-@keyframes drift{0%{transform:translate(0,-60px) rotate(0);opacity:0}12%{opacity:.95}100%{transform:translate(-70px,330px) rotate(200deg);opacity:0}}
-.flame{transform-origin:50% 100%;animation:flick 2.6s ease-in-out infinite}
-@keyframes flick{50%{transform:scale(.92,1.06);opacity:.85}}
+.scene *{transform-box:fill-box}
+.ganga{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.4s cubic-bezier(.4,0,.2,1) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.flow{opacity:0;animation:show 1s ease 3.4s forwards,run 3.2s linear 3.4s infinite}
+@keyframes run{to{stroke-dashoffset:-64}}
+@keyframes show{to{opacity:.85}}
+.tw{animation:twinkle 3.6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.12}}
+@keyframes breathe{50%{opacity:.55}}
+.mist{animation:drift-x 46s ease-in-out infinite alternate}
+.m2{animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes drift-x{from{transform:translateX(-60px)}to{transform:translateX(70px)}}
+.glint{animation:glint 9s ease-in-out 4s infinite}
+@keyframes glint{0%,86%,100%{opacity:0}92%{opacity:.9}}
+.aura{animation:breathe 5.5s ease-in-out infinite}
+.rays{transform-origin:0 -114px;transform-box:view-box;animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.damru{transform-origin:0 -119px;transform-box:view-box;animation:sway 4.8s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.flame{transform-origin:50% 100%;animation:flick 1.9s ease-in-out infinite}
+.f2{animation-duration:1.3s}
+@keyframes flick{30%{transform:scale(.9,1.08) skewX(3deg)}60%{transform:scale(1.05,.95) skewX(-3deg);opacity:.88}}
+.lampglow{animation:breathe 2.6s ease-in-out infinite}
+.shoot{opacity:0;animation:shoot 11s ease-in 2.5s infinite}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0)}2%{opacity:1}9%{opacity:0;transform:translate(420px,140px)}100%{opacity:0;transform:translate(420px,140px)}}
+.leaf{opacity:0;animation:fall 16s ease-in-out infinite}
+.l2{animation-delay:4s;animation-duration:19s}.l3{animation-delay:8s;animation-duration:17s}.l4{animation-delay:12s;animation-duration:21s}
+@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:.95}25%{transform:translate(-30px,110px) rotate(70deg)}50%{transform:translate(25px,220px) rotate(150deg)}75%{transform:translate(-20px,330px) rotate(230deg)}92%{opacity:.9}100%{opacity:0;transform:translate(10px,430px) rotate(300deg)}}
 </style>
 <header class="hero" id="top">
   <div class="wrap top">
@@ -86,49 +107,69 @@ button{font:inherit;cursor:pointer}
   </div>
   <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="रात में कैलाश पर्वत, अर्धचंद्र, बहती गंगा और ध्यान में बैठे शिव">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1c38"/><stop offset=".7" stop-color="#1f3a68"/><stop offset="1" stop-color="#35598f"/></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1430"/><stop offset=".55" stop-color="#1a3566"/><stop offset="1" stop-color="#3d5f96"/></linearGradient>
       <linearGradient id="snow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c7dc"/></linearGradient>
-      <linearGradient id="rockL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4777"/><stop offset="1" stop-color="#1a2d52"/></linearGradient>
-      <radialGradient id="glow"><stop offset="0" stop-color="#ede6c8" stop-opacity=".55"/><stop offset="1" stop-color="#ede6c8" stop-opacity="0"/></radialGradient>
-      <radialGradient id="lamp"><stop offset="0" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="rockL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4b7e"/><stop offset="1" stop-color="#1a2d52"/></linearGradient>
+      <linearGradient id="gangaG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f1ff"/><stop offset="1" stop-color="#7fb7c9"/></linearGradient>
+      <linearGradient id="shoot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ede6c8" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ede6c8" stop-opacity=".6"/><stop offset=".45" stop-color="#ede6c8" stop-opacity=".18"/><stop offset="1" stop-color="#ede6c8" stop-opacity="0"/></radialGradient>
+      <radialGradient id="aura"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset=".6" stop-color="#e8822a" stop-opacity=".12"/><stop offset="1" stop-color="#e8822a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="lamp"><stop offset="0" stop-color="#ffd27a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="mist"><stop offset="0" stop-color="#cfdcf0" stop-opacity=".28"/><stop offset="1" stop-color="#cfdcf0" stop-opacity="0"/></radialGradient>
       <mask id="cres"><rect width="1200" height="420" fill="#fff"/><circle cx="694" cy="82" r="40" fill="#000"/></mask>
       <path id="bilva" d="M0 0c-9-6-12-17-6-24 6 6 8 15 6 24zM0 0c9-6 12-17 6-24-6 6-8 15-6 24zM0 0c-2-10 0-22 0-30 0 8 2 20 0 30z"/>
+      <path id="gpath" d="M560 132c-26 40 30 70-6 108s-90 40-120 90-110 50-200 90"/>
     </defs>
     <rect width="1200" height="420" fill="url(#sky)"/>
     <g id="stars" fill="#ede6c8"></g>
-    <circle cx="670" cy="96" r="140" fill="url(#glow)"/>
+    <g class="shoot"><path d="M0 0H90" stroke="url(#shoot)" stroke-width="2" stroke-linecap="round" transform="translate(240 60) rotate(18)"/></g>
+    <circle cx="670" cy="96" r="150" fill="url(#glow)"/>
     <circle cx="670" cy="96" r="46" fill="#ede6c8" mask="url(#cres)"/>
+    <g class="mist m1"><ellipse cx="200" cy="270" rx="260" ry="34" fill="url(#mist)"/><ellipse cx="900" cy="250" rx="220" ry="28" fill="url(#mist)"/></g>
     <path d="M0 330 140 250 260 300 380 220 470 270 520 250 1200 290 1200 420 0 420Z" fill="#2a477a" opacity=".55"/>
     <path d="M620 300 820 250 960 280 1080 230 1200 260 1200 420 600 420Z" fill="#2a477a" opacity=".55"/>
     <path d="M330 330C450 250 520 150 560 118C600 150 670 250 790 330Z" fill="url(#rockL)"/>
     <path d="M560 118C600 150 670 250 790 330H650C630 260 600 190 560 118Z" fill="#132443" opacity=".75"/>
     <path d="M560 118C578 132 594 150 610 172C598 168 592 182 580 175C570 188 562 177 552 188C540 178 530 186 515 177C528 156 542 136 560 118Z" fill="url(#snow)"/>
     <path d="M560 118C578 132 594 150 610 172C600 170 594 178 586 176C580 156 572 136 560 118Z" fill="#a8b9d4"/>
-    <path class="ganga" d="M560 132c-26 40 30 70-6 108s-90 40-120 90-110 50-200 90" fill="none" stroke="#7fb7c9" stroke-width="5" stroke-linecap="round" opacity=".9"/>
-    <path d="M700 300c30-12 170-12 200 4 30 20 40 50 40 80H690c-4-30-10-62 10-84Z" fill="#14254a"/>
+    <path class="glint" d="M546 140l14-22 10 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0"/>
+    <use href="#gpath" class="ganga" fill="none" stroke="url(#gangaG)" stroke-width="6" stroke-linecap="round"/>
+    <use href="#gpath" class="flow" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 26"/>
+    <g class="mist m2"><ellipse cx="560" cy="300" rx="300" ry="26" fill="url(#mist)"/></g>
     <path d="M0 360c120-30 260-20 380 4s240 30 360 10 300-40 460-20V420H0Z" fill="#0f1c38"/>
-    <g transform="translate(-80 -52)">
-    <ellipse cx="880" cy="384" rx="120" ry="22" fill="#0a1328"/>
-    <g fill="#0a1328" stroke="#d4a23c" stroke-width="1.4" stroke-opacity=".55">
-      <path d="M826 380c-2-16 16-26 54-26s56 10 54 26c-20 6-88 6-108 0Z"/>
-      <path d="M852 356c-4-30 2-56 10-66 6-6 30-6 36 0 8 10 14 36 10 66Z"/>
-      <path d="M862 300c-14 20-22 42-24 64 10 4 18 2 22-4M898 300c14 20 22 42 24 64-10 4-18 2-22-4"/>
-      <circle cx="880" cy="278" r="14"/>
-      <ellipse cx="880" cy="257" rx="9" ry="12"/>
+    <path d="M700 300c30-12 170-12 200 4 30 20 40 50 40 80H690c-4-30-10-62 10-84Z" fill="#14254a"/>
+    <g transform="translate(800 334) scale(.74)">
+      <circle class="aura" cx="0" cy="-104" r="70" fill="url(#aura)"/>
+      <g class="rays" stroke="#d4a23c" stroke-width="1.2" stroke-linecap="round" opacity=".5"></g>
+      <g fill="#0a1328" stroke="#d4a23c" stroke-width="1.6" stroke-opacity=".6" stroke-linejoin="round">
+        <path d="M-64 0C-66-16-44-27 0-27S66-16 64 0C40 6-40 6-64 0Z"/>
+        <path d="M-25-24C-29-46-36-62-34-80-30-88-18-92-9-93H9C18-92 30-88 34-80 36-62 29-46 25-24Z"/>
+        <path d="M-33-82C-50-64-56-40-52-20-44-14-36-16-32-22-34-42-32-58-24-72Z"/>
+        <path d="M33-82C50-64 56-40 52-20 44-14 36-16 32-22 34-42 32-58 24-72Z"/>
+        <path d="M-6-102H6V-92H-6Z"/>
+        <ellipse cx="0" cy="-114" rx="13" ry="15"/>
+        <path d="M-11-125C-15-141-7-154 0-157 7-154 15-141 11-125Z"/>
+      </g>
+      <path d="M2-147a6 6 0 1 0 10-4 5 5 0 1 1-10 4Z" fill="#ede6c8"/>
+      <circle cx="-49" cy="-21" r="3.2" fill="#d4a23c"/><circle cx="49" cy="-21" r="3.2" fill="#d4a23c"/>
     </g>
-    <path d="M873 251a7 7 0 1 0 12-5 6 6 0 1 1-12 5Z" fill="#ede6c8"/>
-    <g stroke="#d4a23c" stroke-width="3.2" stroke-linecap="round" fill="none">
-      <path d="M958 392V214"/><path d="M958 214c0-12-6-20-14-24M958 214c0-12 6-20 14-24M958 208v-26"/>
+    <g transform="translate(866 340) scale(.86)">
+      <g stroke="#d4a23c" stroke-width="3.2" stroke-linecap="round" fill="none">
+        <path d="M0 0V-178"/><path d="M0-178c0-12-6-20-14-24M0-178c0-12 6-20 14-24M0-184v-26"/>
+      </g>
+      <g class="damru"><path d="M-10-128h20l-6 9 6 9h-20l6-9Z" fill="#d4a23c"/><path d="M10-119c8 4 10 10 6 16" stroke="#d4a23c" stroke-width="1.4" fill="none"/><circle cx="16" cy="-102" r="2.6" fill="#d4a23c"/></g>
     </g>
-    <g fill="#d4a23c"><path d="M948 262l20 0-6 9 6 9h-20l6-9Z"/></g>
-    <circle cx="800" cy="382" r="30" fill="url(#lamp)"/>
-    <path d="M788 384c4 8 20 8 24 0Z" fill="#b5652a"/>
-    <path class="flame" d="M800 368c-5 6-5 12 0 14 5-2 5-8 0-14Z" fill="#ffc34d"/>
+    <g transform="translate(722 330)">
+      <circle class="lampglow" r="34" fill="url(#lamp)"/>
+      <path d="M-14 2c5 9 23 9 28 0Z" fill="#b5652a"/>
+      <path class="flame" d="M0-16c-6 7-6 14 0 16 6-2 6-9 0-16Z" fill="#ffc34d"/>
+      <path class="flame f2" d="M0-11c-3 4-3 8 0 9 3-1 3-5 0-9Z" fill="#fff3c4"/>
     </g>
-    <g fill="#4f7a3a" opacity=".95">
-      <use class="leaf" href="#bilva" transform="translate(260 40)"/>
-      <use class="leaf" href="#bilva" transform="translate(420 10)"/>
-      <use class="leaf" href="#bilva" transform="translate(1060 30)"/>
+    <g fill="#5e8f45">
+      <g transform="translate(250 -20)"><g class="leaf l1"><use href="#bilva"/></g></g>
+      <g transform="translate(430 -30)"><g class="leaf l2"><use href="#bilva"/></g></g>
+      <g transform="translate(1000 -20)"><g class="leaf l3"><use href="#bilva"/></g></g>
+      <g transform="translate(140 -40)"><g class="leaf l4"><use href="#bilva"/></g></g>
     </g>
   </svg>
 </header>
@@ -314,10 +355,12 @@ let read = new Set();
 try { read = new Set(JSON.parse(localStorage.getItem('padhi') || '[]')); } catch {}
 const saveRead = () => { try { localStorage.setItem('padhi', JSON.stringify([...read])); } catch {} };
 
-/* stars, seeded so they stay the same */
+/* stars (seeded, some twinkle) and aura rays */
 { let s = 7, g = ''; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
-  for (let i = 0; i < 90; i++) g += `<circle cx="${(r()*1200).toFixed(1)}" cy="${(r()*240).toFixed(1)}" r="${(r()*1.4+.3).toFixed(2)}" opacity="${(r()*.6+.3).toFixed(2)}"/>`;
-  $('stars').innerHTML = g; }
+  for (let i = 0; i < 110; i++) { const tw = r() < .35; g += `<circle${tw ? ` class="tw" style="animation-delay:${(r()*3.6).toFixed(2)}s"` : ''} cx="${(r()*1200).toFixed(1)}" cy="${(r()*250).toFixed(1)}" r="${(r()*1.4+.35).toFixed(2)}" opacity="${(r()*.6+.35).toFixed(2)}"/>`; }
+  $('stars').innerHTML = g;
+  let rays = ''; for (let k = 0; k < 24; k++) { const a = k * 15 * Math.PI / 180, r1 = 24, r2 = k % 2 ? 40 : 52; rays += `<path d="M${(Math.cos(a)*r1).toFixed(1)} ${(-114+Math.sin(a)*r1).toFixed(1)}L${(Math.cos(a)*r2).toFixed(1)} ${(-114+Math.sin(a)*r2).toFixed(1)}"/>`; }
+  document.querySelector('.rays').innerHTML = rays; }
 
 let P = [], cur = 0;
 const todayIdx = () => P.length - 1;
