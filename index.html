@@ -59,6 +59,13 @@ button{font:inherit;cursor:pointer}
 .intro{padding-top:clamp(18px,3vw,34px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 32px}
 .intro h1{margin:0;font:400 clamp(36px,6vw,64px)/1.05 "Rozha One",var(--serif);letter-spacing:-.01em;text-wrap:balance}
 .intro p{margin:6px 0 0;color:#c9c6b9;font-size:18px}
+.kavibadge{display:grid;justify-items:end;gap:8px}
+.kb{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--chandra)}
+.kb img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid var(--gold);box-shadow:0 0 0 5px rgba(212,162,60,.18),0 0 24px rgba(255,210,122,.35)}
+.kb b{display:block;font:400 21px/1.25 var(--serif);color:#fff}
+.kb small{display:block;font-size:14px;color:#c9c6b9}
+.kb:hover b{color:var(--gold)}
+@media(max-width:700px){.intro{flex-wrap:nowrap;align-items:start}.kb span,.kavibadge .om{display:none}.kb img{width:64px;height:64px}}
 .om{font:400 18px/1.4 var(--serif);color:var(--gold);white-space:nowrap}
 .scene{display:block;width:100%;height:clamp(220px,34vw,400px);margin-top:12px}
 .leaf,.flame{transform-box:fill-box}
@@ -104,7 +111,10 @@ button{font:inherit;cursor:pointer}
       <h1>भोलेनाथ पर हर दिन एक कविता</h1>
       <p>कार्तिकेय त्रिपाठी ‘राम’ के कविता संग्रह से, प्रतिदिन रात 12 बजे एक नई रचना</p>
     </div>
-    <div class="om">॥ ॐ नमः शिवाय ॥</div>
+    <div class="kavibadge">
+      <a href="#kavi" class="kb"><img src="assets/img/poet.jpg" width="72" height="72" alt="कवि कार्तिकेय त्रिपाठी ‘राम’"><span><b>कार्तिकेय त्रिपाठी ‘राम’</b><small>कवि · इन्दौर</small></span></a>
+      <div class="om">॥ ॐ नमः शिवाय ॥</div>
+    </div>
   </div>
   <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="रात में कैलाश पर्वत, अर्धचंद्र, बहती गंगा और ध्यान में बैठे शिव">
     <defs>
