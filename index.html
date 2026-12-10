@@ -61,7 +61,7 @@ button{font:inherit;cursor:pointer}
 .intro p{margin:6px 0 0;color:#c9c6b9;font-size:18px}
 .om{font:400 18px/1.4 var(--serif);color:var(--gold);white-space:nowrap}
 .scene{display:block;width:100%;height:clamp(220px,34vw,400px);margin-top:12px}
-.scene *{transform-box:fill-box}
+.leaf,.flame{transform-box:fill-box}
 .ganga{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.4s cubic-bezier(.4,0,.2,1) .3s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .flow{opacity:0;animation:show 1s ease 3.4s forwards,run 3.2s linear 3.4s infinite}
@@ -76,10 +76,11 @@ button{font:inherit;cursor:pointer}
 .glint{animation:glint 9s ease-in-out 4s infinite}
 @keyframes glint{0%,86%,100%{opacity:0}92%{opacity:.9}}
 .aura{animation:breathe 5.5s ease-in-out infinite}
-.rays{transform-origin:0 -114px;transform-box:view-box;animation:spin 80s linear infinite}
+.rays{transform-origin:0 -176px;transform-box:view-box;animation:spin 80s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .damru{transform-origin:0 -119px;transform-box:view-box;animation:sway 4.8s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gjet{animation:run 1.6s linear infinite}
 .flame{transform-origin:50% 100%;animation:flick 1.9s ease-in-out infinite}
 .f2{animation-duration:1.3s}
 @keyframes flick{30%{transform:scale(.9,1.08) skewX(3deg)}60%{transform:scale(1.05,.95) skewX(-3deg);opacity:.88}}
@@ -118,6 +119,7 @@ button{font:inherit;cursor:pointer}
       <radialGradient id="mist"><stop offset="0" stop-color="#cfdcf0" stop-opacity=".28"/><stop offset="1" stop-color="#cfdcf0" stop-opacity="0"/></radialGradient>
       <mask id="cres"><rect width="1200" height="420" fill="#fff"/><circle cx="694" cy="82" r="40" fill="#000"/></mask>
       <path id="bilva" d="M0 0c-9-6-12-17-6-24 6 6 8 15 6 24zM0 0c9-6 12-17 6-24-6 6-8 15-6 24zM0 0c-2-10 0-22 0-30 0 8 2 20 0 30z"/>
+      <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86ade3"/><stop offset="1" stop-color="#4a74b8"/></linearGradient>
       <path id="gpath" d="M560 132c-26 40 30 70-6 108s-90 40-120 90-110 50-200 90"/>
     </defs>
     <rect width="1200" height="420" fill="url(#sky)"/>
@@ -137,29 +139,64 @@ button{font:inherit;cursor:pointer}
     <use href="#gpath" class="flow" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 26"/>
     <g class="mist m2"><ellipse cx="560" cy="300" rx="300" ry="26" fill="url(#mist)"/></g>
     <path d="M0 360c120-30 260-20 380 4s240 30 360 10 300-40 460-20V420H0Z" fill="#0f1c38"/>
-    <path d="M700 300c30-12 170-12 200 4 30 20 40 50 40 80H690c-4-30-10-62 10-84Z" fill="#14254a"/>
-    <g transform="translate(800 334) scale(.74)">
-      <circle class="aura" cx="0" cy="-104" r="70" fill="url(#aura)"/>
-      <g class="rays" stroke="#d4a23c" stroke-width="1.2" stroke-linecap="round" opacity=".5"></g>
-      <g fill="#0a1328" stroke="#d4a23c" stroke-width="1.6" stroke-opacity=".6" stroke-linejoin="round">
-        <path d="M-64 0C-66-16-44-27 0-27S66-16 64 0C40 6-40 6-64 0Z"/>
-        <path d="M-25-24C-29-46-36-62-34-80-30-88-18-92-9-93H9C18-92 30-88 34-80 36-62 29-46 25-24Z"/>
-        <path d="M-33-82C-50-64-56-40-52-20-44-14-36-16-32-22-34-42-32-58-24-72Z"/>
-        <path d="M33-82C50-64 56-40 52-20 44-14 36-16 32-22 34-42 32-58 24-72Z"/>
-        <path d="M-6-102H6V-92H-6Z"/>
-        <ellipse cx="0" cy="-114" rx="13" ry="15"/>
-        <path d="M-11-125C-15-141-7-154 0-157 7-154 15-141 11-125Z"/>
-      </g>
-      <path d="M2-147a6 6 0 1 0 10-4 5 5 0 1 1-10 4Z" fill="#ede6c8"/>
-      <circle cx="-49" cy="-21" r="3.2" fill="#d4a23c"/><circle cx="49" cy="-21" r="3.2" fill="#d4a23c"/>
+    <path d="M690 312c40-18 190-18 236 2 24 16 32 46 32 70H680c-6-28-8-56 10-72Z" fill="#14254a"/>
+    <g transform="translate(818 306) scale(.64)" class="shiva">
+      <circle class="aura" cx="0" cy="-176" r="110" fill="url(#aura)"/>
+      <g class="rays" stroke="#d4a23c" stroke-width="1.6" stroke-linecap="round" opacity=".55"></g>
+      <circle cx="0" cy="-176" r="44" fill="none" stroke="#d4a23c" stroke-width="2" opacity=".55"/>
+      <!-- tiger-skin seat -->
+      <path d="M-128 2C-120-14-60-20 0-20S120-14 128 2C110 14-110 14-128 2Z" fill="#c9782a"/>
+      <g stroke="#3a210f" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"><path d="M-96-6l8 10M-60-12l6 12M-20-14l4 12M22-14l-3 12M62-12l-6 12M98-6l-8 10"/></g>
+      <!-- jata locks falling behind shoulders -->
+      <path d="M-24-188C-46-176-58-150-62-120-50-128-44-146-36-158M24-188C46-176 58-150 62-120 50-128 44-146 36-158" fill="none" stroke="#1d2235" stroke-width="9" stroke-linecap="round"/>
+      <!-- crossed legs -->
+      <path d="M-104-6C-106-40-66-56 0-54 66-56 106-40 104-6 74 6-74 6-104-6Z" fill="url(#skin)"/>
+      <path d="M-104-6C-80-22-40-26-4-24M104-6C80-22 40-26 4-24" fill="none" stroke="#2f4f86" stroke-width="2" opacity=".5"/>
+      <ellipse cx="-34" cy="-40" rx="16" ry="7" fill="#8db4e6"/><ellipse cx="34" cy="-40" rx="16" ry="7" fill="#8db4e6"/>
+      <!-- tiger cloth on the lap -->
+      <path d="M-58-50C-32-66 32-66 58-50L46-30C22-22-22-22-46-30Z" fill="#d98a2b"/>
+      <g stroke="#3a210f" stroke-width="2.6" stroke-linecap="round" opacity=".85"><path d="M-36-56l4 10M-14-60l2 11M10-60l-2 11M32-56l-4 10"/></g>
+      <!-- torso -->
+      <path d="M-40-56C-46-92-52-122-48-142-32-156 32-156 48-142 52-122 46-92 40-56Z" fill="url(#skin)"/>
+      <path d="M-20-128C-12-120 12-120 20-128M0-104v26" fill="none" stroke="#2f4f86" stroke-width="2" opacity=".45" stroke-linecap="round"/>
+      <circle cx="0" cy="-74" r="2.6" fill="#2f4f86" opacity=".5"/>
+      <!-- arms, hands resting on knees in jnana mudra -->
+      <path d="M-46-142C-64-132-74-106-74-86-76-62-82-46-86-30L-70-26C-66-46-60-66-58-86-56-104-52-118-40-130Z" fill="url(#skin)"/>
+      <path d="M46-142C64-132 74-106 74-86 76-62 82-46 86-30L70-26C66-46 60-66 58-86 56-104 52-118 40-130Z" fill="url(#skin)"/>
+      <g fill="#6b3e26"><circle cx="-62" cy="-118" r="3.2"/><circle cx="-58" cy="-114" r="3.2"/><circle cx="-66" cy="-113" r="3.2"/><circle cx="62" cy="-118" r="3.2"/><circle cx="58" cy="-114" r="3.2"/><circle cx="66" cy="-113" r="3.2"/></g>
+      <circle cx="-80" cy="-26" r="10" fill="#8db4e6"/><circle cx="80" cy="-26" r="10" fill="#8db4e6"/>
+      <circle cx="-84" cy="-30" r="3.4" fill="none" stroke="#2f4f86" stroke-width="1.6"/><circle cx="84" cy="-30" r="3.4" fill="none" stroke="#2f4f86" stroke-width="1.6"/>
+      <!-- rudraksha mala -->
+      <g id="smala" fill="#6b3e26"></g>
+      <!-- neck (Neelkanth) and serpent -->
+      <path d="M-11-160H11V-146H-11Z" fill="#3c66a8"/>
+      <path d="M-24-150C-12-140 12-140 24-150" fill="none" stroke="#3e7d5a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M24-150C34-160 36-176 30-188" fill="none" stroke="#3e7d5a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M22-192C24-204 40-204 40-192 40-184 32-182 30-186Z" fill="#3e7d5a"/>
+      <circle cx="33" cy="-195" r="1.6" fill="#ffd27a"/>
+      <!-- head -->
+      <ellipse cx="-21" cy="-176" rx="4" ry="7" fill="#5f8bc9"/><ellipse cx="21" cy="-176" rx="4" ry="7" fill="#5f8bc9"/>
+      <circle cx="-22" cy="-166" r="3.2" fill="#d4a23c"/><circle cx="22" cy="-166" r="3.2" fill="#d4a23c"/>
+      <ellipse cx="0" cy="-180" rx="19" ry="23" fill="url(#skin)"/>
+      <path d="M-11-178c3 3 7 3 9 0M2-178c2 3 6 3 9 0" fill="none" stroke="#1d2235" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M-5-163c3 2 7 2 10 0" fill="none" stroke="#7a2e3a" stroke-width="1.8" stroke-linecap="round"/>
+      <g stroke="#f5f3ee" stroke-width="1.6" stroke-linecap="round"><path d="M-12-194h24M-13-190h26M-12-186h24"/></g>
+      <ellipse cx="0" cy="-190" rx="1.8" ry="3.6" fill="#c23b3b"/>
+      <!-- jata (matted locks) with bun -->
+      <path d="M-20-190C-24-212-12-224 0-224 12-224 24-212 20-190 16-204 8-210 0-210-8-210-16-204-20-190Z" fill="#1d2235"/>
+      <path d="M-13-220C-18-238-10-256 0-260 10-256 18-238 13-220Z" fill="#1d2235"/>
+      <g stroke="#d4a23c" stroke-width="2"><path d="M-12-226h24M-10-240h20"/></g>
+      <path d="M-22-244a10 10 0 1 0 14-10 8 8 0 1 1-14 10Z" fill="#ede6c8"/>
+      <!-- Ganga rising from the jata -->
+      <path class="gjet" d="M4-258C14-282 34-286 44-270 50-260 46-246 40-240" fill="none" stroke="#bfe6f5" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 9"/>
     </g>
-    <g transform="translate(866 340) scale(.86)">
+    <g transform="translate(900 318) scale(.86)">
       <g stroke="#d4a23c" stroke-width="3.2" stroke-linecap="round" fill="none">
         <path d="M0 0V-178"/><path d="M0-178c0-12-6-20-14-24M0-178c0-12 6-20 14-24M0-184v-26"/>
       </g>
       <g class="damru"><path d="M-10-128h20l-6 9 6 9h-20l6-9Z" fill="#d4a23c"/><path d="M10-119c8 4 10 10 6 16" stroke="#d4a23c" stroke-width="1.4" fill="none"/><circle cx="16" cy="-102" r="2.6" fill="#d4a23c"/></g>
     </g>
-    <g transform="translate(722 330)">
+    <g transform="translate(722 306)">
       <circle class="lampglow" r="34" fill="url(#lamp)"/>
       <path d="M-14 2c5 9 23 9 28 0Z" fill="#b5652a"/>
       <path class="flame" d="M0-16c-6 7-6 14 0 16 6-2 6-9 0-16Z" fill="#ffc34d"/>
@@ -359,7 +396,9 @@ const saveRead = () => { try { localStorage.setItem('padhi', JSON.stringify([...
 { let s = 7, g = ''; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
   for (let i = 0; i < 110; i++) { const tw = r() < .35; g += `<circle${tw ? ` class="tw" style="animation-delay:${(r()*3.6).toFixed(2)}s"` : ''} cx="${(r()*1200).toFixed(1)}" cy="${(r()*250).toFixed(1)}" r="${(r()*1.4+.35).toFixed(2)}" opacity="${(r()*.6+.35).toFixed(2)}"/>`; }
   $('stars').innerHTML = g;
-  let rays = ''; for (let k = 0; k < 24; k++) { const a = k * 15 * Math.PI / 180, r1 = 24, r2 = k % 2 ? 40 : 52; rays += `<path d="M${(Math.cos(a)*r1).toFixed(1)} ${(-114+Math.sin(a)*r1).toFixed(1)}L${(Math.cos(a)*r2).toFixed(1)} ${(-114+Math.sin(a)*r2).toFixed(1)}"/>`; }
+  let rays = ''; for (let k = 0; k < 24; k++) { const a = k * 15 * Math.PI / 180, r1 = 50, r2 = k % 2 ? 70 : 88; rays += `<path d="M${(Math.cos(a)*r1).toFixed(1)} ${(-176+Math.sin(a)*r1).toFixed(1)}L${(Math.cos(a)*r2).toFixed(1)} ${(-176+Math.sin(a)*r2).toFixed(1)}"/>`; }
+  let m = ''; for (let k = 0; k <= 22; k++) { const t = k / 22, x = -26 + 52 * t, y = -146 + 38 * Math.sin(Math.PI * t); m += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/>`; }
+  $("smala").innerHTML = m;
   document.querySelector('.rays').innerHTML = rays; }
 
 let P = [], cur = 0;
