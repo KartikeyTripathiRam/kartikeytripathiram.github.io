@@ -78,7 +78,7 @@ button{font:inherit;cursor:pointer}
 .aura{animation:breathe 5.5s ease-in-out infinite}
 .rays{transform-origin:0 -176px;transform-box:view-box;animation:spin 80s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.damru{transform-origin:0 -119px;transform-box:view-box;animation:sway 4.8s ease-in-out infinite}
+.damru{transform-origin:0 -127px;transform-box:view-box;animation:sway 4.8s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 .gjet{animation:run 1.6s linear infinite}
 .flame{transform-origin:50% 100%;animation:flick 1.9s ease-in-out infinite}
@@ -119,6 +119,7 @@ button{font:inherit;cursor:pointer}
       <radialGradient id="mist"><stop offset="0" stop-color="#cfdcf0" stop-opacity=".28"/><stop offset="1" stop-color="#cfdcf0" stop-opacity="0"/></radialGradient>
       <mask id="cres"><rect width="1200" height="420" fill="#fff"/><circle cx="694" cy="82" r="40" fill="#000"/></mask>
       <path id="bilva" d="M0 0c-9-6-12-17-6-24 6 6 8 15 6 24zM0 0c9-6 12-17 6-24-6 6-8 15-6 24zM0 0c-2-10 0-22 0-30 0 8 2 20 0 30z"/>
+      <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8741f"/><stop offset=".45" stop-color="#f2cf73"/><stop offset="1" stop-color="#b8862e"/></linearGradient>
       <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86ade3"/><stop offset="1" stop-color="#4a74b8"/></linearGradient>
       <path id="gpath" d="M560 132c-26 40 30 70-6 108s-90 40-120 90-110 50-200 90"/>
     </defs>
@@ -190,11 +191,17 @@ button{font:inherit;cursor:pointer}
       <!-- Ganga rising from the jata -->
       <path class="gjet" d="M4-258C14-282 34-286 44-270 50-260 46-246 40-240" fill="none" stroke="#bfe6f5" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 9"/>
     </g>
-    <g transform="translate(900 318) scale(.86)">
-      <g stroke="#d4a23c" stroke-width="3.2" stroke-linecap="round" fill="none">
-        <path d="M0 0V-178"/><path d="M0-178c0-12-6-20-14-24M0-178c0-12 6-20 14-24M0-184v-26"/>
-      </g>
-      <g class="damru"><path d="M-10-128h20l-6 9 6 9h-20l6-9Z" fill="#d4a23c"/><path d="M10-119c8 4 10 10 6 16" stroke="#d4a23c" stroke-width="1.4" fill="none"/><circle cx="16" cy="-102" r="2.6" fill="#d4a23c"/></g>
+    <g transform="translate(900 318) scale(.86)" class="trishul">
+      <rect x="-2.6" y="-176" width="5.2" height="176" rx="2.6" fill="url(#brass)"/>
+      <ellipse cx="0" cy="-178" rx="8" ry="4" fill="#b8862e"/>
+      <circle cx="0" cy="-184" r="4.2" fill="#d4a23c"/>
+      <path d="M-36-238C-40-212-32-188-6-178H6C32-188 40-212 36-238L29-233C31-212 24-196 5-189H-5C-24-196-31-212-29-233Z" fill="url(#brass)" stroke="#7a4f17" stroke-width="1"/>
+      <path d="M-36-236-40-262-27-238Z" fill="url(#brass)" stroke="#7a4f17" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M36-236 40-262 27-238Z" fill="url(#brass)" stroke="#7a4f17" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M0-188C-8-204-9-228 0-268 9-228 8-204 0-188Z" fill="url(#brass)" stroke="#7a4f17" stroke-width="1"/>
+      <path d="M0-198V-250" stroke="#fff3c4" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+      <path d="M-4-186c6 4 14 6 20 4" fill="none" stroke="#c23b3b" stroke-width="2.4" stroke-linecap="round"/>
+      <g class="damru"><path d="M-10-136h20l-6 9 6 9h-20l6-9Z" fill="#c9782a" stroke="#7a4f17" stroke-width="1"/><path d="M-10-127h20" stroke="#7a4f17" stroke-width="2"/><path d="M10-127c8 4 10 10 6 16" stroke="#d4a23c" stroke-width="1.4" fill="none"/><circle cx="16" cy="-110" r="2.6" fill="#d4a23c"/><path d="M-10-127c-8 4-10 10-6 16" stroke="#d4a23c" stroke-width="1.4" fill="none"/><circle cx="-16" cy="-110" r="2.6" fill="#d4a23c"/></g>
     </g>
     <g transform="translate(722 306)">
       <circle class="lampglow" r="34" fill="url(#lamp)"/>
